@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wealth Runner - Financial Adventure Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="pixel-coin"></div>
+            <h1>WEALTH RUNNER</h1>
+            <p>Loading financial adventure...</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen">
+        <div class="menu-container">
+            <div class="game-logo">
+                <div class="logo-character"></div>
+                <h1>WEALTH<br>RUNNER</h1>
+                <p class="subtitle">A Financial Adventure</p>
+            </div>
+            
+            <div class="menu-options">
+                <button class="menu-btn" onclick="startNewGame()">
+                    <span class="btn-icon">▶</span> NEW GAME
+                </button>
+                <button class="menu-btn" onclick="showScreen('level-select')">
+                    <span class="btn-icon">★</span> LEVEL SELECT
+                </button>
+                <button class="menu-btn" onclick="showScreen('how-to-play')">
+                    <span class="btn-icon">?</span> HOW TO PLAY
+                </button>
+                <button class="menu-btn" onclick="showScreen('high-scores')">
+                    <span class="btn-icon">🏆</span> HIGH SCORES
+                </button>
+            </div>
+
+            <div class="menu-footer">
+                <p>Learn Finance • Collect Coins • Build Wealth</p>
+                <div class="controls-hint">
+                    <span>← → Move</span>
+                    <span>SPACE Jump</span>
+                    <span>SHIFT Run</span>
+                </div>
+            </div>
+        </div>
+        <div class="floating-coins">
+            <div class="float-coin c1">$</div>
+            <div class="float-coin c2">$</div>
+            <div class="float-coin c3">$</div>
+            <div class="float-coin c4">$</div>
+        </div>
+    </div>
+
+    <!-- Level Select -->
+    <div id="level-select" class="screen hidden">
+        <div class="screen-container">
+            <button class="back-btn" onclick="showScreen('main-menu')">← BACK</button>
+            <h2>SELECT WORLD</h2>
+            
+            <div class="worlds-grid">
+                <div class="world-card unlocked" onclick="selectWorld(1)">
+                    <div class="world-preview world-1"></div>
+                    <div class="world-info">
+                        <h3>WORLD 1</h3>
+                        <p>Budgeting Basics</p>
+                        <span class="world-levels">4 Levels</span>
+                    </div>
+                    <div class="world-status">★★★</div>
+                </div>
+                
+                <div class="world-card" onclick="selectWorld(2)" id="world-2-card">
+                    <div class="world-preview world-2"></div>
+                    <div class="world-info">
+                        <h3>WORLD 2</h3>
+                        <p>Saving Strategies</p>
+                        <span class="world-levels">4 Levels</span>
+                    </div>
+                    <div class="world-status locked">🔒</div>
+                </div>
+                
+                <div class="world-card" onclick="selectWorld(3)" id="world-3-card">
+                    <div class="world-preview world-3"></div>
+                    <div class="world-info">
+                        <h3>WORLD 3</h3>
+                        <p>Investment Land</p>
+                        <span class="world-levels">4 Levels</span>
+                    </div>
+                    <div class="world-status locked">🔒</div>
+                </div>
+                
+                <div class="world-card" onclick="selectWorld(4)" id="world-4-card">
+                    <div class="world-preview world-4"></div>
+                    <div class="world-info">
+                        <h3>WORLD 4</h3>
+                        <p>Debt Danger Zone</p>
+                        <span class="world-levels">4 Levels</span>
+                    </div>
+                    <div class="world-status locked">🔒</div>
+                </div>
+                
+                <div class="world-card" onclick="selectWorld(5)" id="world-5-card">
+                    <div class="world-preview world-5"></div>
+                    <div class="world-info">
+                        <h3>WORLD 5</h3>
+                        <p>Retirement Paradise</p>
+                        <span class="world-levels">4 Levels + Boss</span>
+                    </div>
+                    <div class="world-status locked">🔒</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How to Play -->
+    <div id="how-to-play" class="screen hidden">
+        <div class="screen-container">
+            <button class="back-btn" onclick="showScreen('main-menu')">← BACK</button>
+            <h2>HOW TO PLAY</h2>
+            
+            <div class="instructions-grid">
+                <div class="instruction-card">
+                    <div class="instruction-icon">🎮</div>
+                    <h3>CONTROLS</h3>
+                    <ul>
+                        <li><span class="key">←</span><span class="key">→</span> Move left/right</li>
+                        <li><span class="key">SPACE</span> Jump</li>
+                        <li><span class="key">SHIFT</span> Run faster</li>
+                        <li><span class="key">↓</span> Duck/Ground pound</li>
+                        <li><span class="key">P</span> Pause game</li>
+                    </ul>
+                </div>
+                
+                <div class="instruction-card">
+                    <div class="instruction-icon">💰</div>
+                    <h3>COLLECT COINS</h3>
+                    <ul>
+                        <li><span class="coin gold">$</span> Gold Coin = $100</li>
+                        <li><span class="coin silver">$</span> Silver Coin = $50</li>
+                        <li><span class="coin special">★</span> Star Coin = $500</li>
+                        <li>Each coin teaches a finance tip!</li>
+                    </ul>
+                </div>
+                
+                <div class="instruction-card">
+                    <div class="instruction-icon">👾</div>
+                    <h3>AVOID ENEMIES</h3>
+                    <ul>
+                        <li><span class="enemy">💳</span> Credit Crab - High interest!</li>
+                        <li><span class="enemy">📉</span> Market Crash - Unpredictable!</li>
+                        <li><span class="enemy">🏦</span> Fee Monster - Hidden costs!</li>
+                        <li>Jump on enemies to defeat them!</li>
+                    </ul>
+                </div>
+                
+                <div class="instruction-card">
+                    <div class="instruction-icon">⭐</div>
+                    <h3>POWER-UPS</h3>
+                    <ul>
+                        <li><span class="powerup">📈</span> Bull Market - Invincibility!</li>
+                        <li><span class="powerup">💎</span> Diversify - Double coins!</li>
+                        <li><span class="powerup">🛡️</span> Insurance - Extra hit!</li>
+                        <li><span class="powerup">⚡</span> Compound - Speed boost!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="goal-section">
+                <h3>YOUR GOAL</h3>
+                <p>Guide Penny the Investor through 5 worlds of financial challenges! Collect coins to build your portfolio, avoid bad financial decisions (enemies), and reach Financial Freedom at the end of each level. Learn real money management skills while having fun!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- High Scores -->
+    <div id="high-scores" class="screen hidden">
+        <div class="screen-container">
+            <button class="back-btn" onclick="showScreen('main-menu')">← BACK</button>
+            <h2>🏆 HIGH SCORES</h2>
+            
+            <div class="scores-table">
+                <div class="scores-header">
+                    <span>RANK</span>
+                    <span>NAME</span>
+                    <span>SCORE</span>
+                    <span>WORLD</span>
+                </div>
+                <div id="scores-list">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen hidden">
+        <!-- Game HUD -->
+        <div id="game-hud">
+            <div class="hud-left">
+                <div class="hud-item lives">
+                    <span class="hud-icon">❤️</span>
+                    <span id="lives-count">3</span>
+                </div>
+                <div class="hud-item coins">
+                    <span class="hud-icon">💰</span>
+                    <span id="coin-count">$0</span>
+                </div>
+            </div>
+            <div class="hud-center">
+                <div class="hud-item world-level">
+                    <span id="world-display">WORLD 1-1</span>
+                </div>
+                <div class="hud-item level-name">
+                    <span id="level-name-display">Budgeting Basics</span>
+                </div>
+            </div>
+            <div class="hud-right">
+                <div class="hud-item score">
+                    <span class="hud-label">SCORE</span>
+                    <span id="score-display">0</span>
+                </div>
+                <div class="hud-item time">
+                    <span class="hud-label">TIME</span>
+                    <span id="time-display">300</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Pause Menu Overlay -->
+        <div id="pause-menu" class="overlay hidden">
+            <div class="overlay-content">
+                <h2>PAUSED</h2>
+                <div class="pause-stats">
+                    <p>Coins: <span id="pause-coins">$0</span></p>
+                    <p>Score: <span id="pause-score">0</span></p>
+                </div>
+                <div class="pause-buttons">
+                    <button class="game-btn" onclick="resumeGame()">RESUME</button>
+                    <button class="game-btn" onclick="restartLevel()">RESTART</button>
+                    <button class="game-btn" onclick="quitToMenu()">QUIT</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Finance Tip Display -->
+        <div id="finance-tip" class="hidden">
+            <div class="tip-content">
+                <span class="tip-icon">💡</span>
+                <p id="tip-text">Tip text here</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Complete Screen -->
+    <div id="level-complete" class="screen hidden">
+        <div class="complete-container">
+            <div class="complete-banner">
+                <h1>LEVEL COMPLETE!</h1>
+                <div class="stars-earned">
+                    <span class="star earned">★</span>
+                    <span class="star earned">★</span>
+                    <span class="star">★</span>
+                </div>
+            </div>
+            
+            <div class="complete-stats">
+                <div class="stat-row">
+                    <span class="stat-label">Coins Collected</span>
+                    <span class="stat-value" id="complete-coins">$1,500</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Enemies Defeated</span>
+                    <span class="stat-value" id="complete-enemies">5</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Time Bonus</span>
+                    <span class="stat-value" id="complete-time">+2,000</span>
+                </div>
+                <div class="stat-row total">
+                    <span class="stat-label">TOTAL SCORE</span>
+                    <span class="stat-value" id="complete-total">5,500</span>
+                </div>
+            </div>
+
+            <div class="finance-lesson">
+                <h3>📚 Financial Lesson Learned</h3>
+                <p id="lesson-text">Great job! You learned that creating a budget is the first step to financial freedom. Track your income and expenses to understand where your money goes.</p>
+            </div>
+
+            <div class="complete-buttons">
+                <button class="game-btn primary" onclick="nextLevel()">NEXT LEVEL →</button>
+                <button class="game-btn" onclick="replayLevel()">REPLAY</button>
+                <button class="game-btn" onclick="quitToMenu()">MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over" class="screen hidden">
+        <div class="gameover-container">
+            <div class="gameover-header">
+                <h1>GAME OVER</h1>
+                <p class="gameover-subtitle">Your financial journey has ended... for now!</p>
+            </div>
+
+            <div class="death-message">
+                <div class="message-icon">💸</div>
+                <h3 id="death-title">Debt Overwhelmed You!</h3>
+                <p id="death-lesson">Remember: High-interest debt can quickly spiral out of control. Always pay more than the minimum payment and prioritize paying off high-interest debt first!</p>
+            </div>
+
+            <div class="gameover-stats">
+                <div class="go-stat">
+                    <span class="go-stat-value" id="go-coins">$2,500</span>
+                    <span class="go-stat-label">Total Coins</span>
+                </div>
+                <div class="go-stat">
+                    <span class="go-stat-value" id="go-score">15,000</span>
+                    <span class="go-stat-label">Final Score</span>
+                </div>
+                <div class="go-stat">
+                    <span class="go-stat-value" id="go-world">World 2-3</span>
+                    <span class="go-stat-label">Reached</span>
+                </div>
+            </div>
+
+            <div class="gameover-buttons">
+                <button class="game-btn primary" onclick="continueGame()">CONTINUE (-500 coins)</button>
+                <button class="game-btn" onclick="restartGame()">NEW GAME</button>
+                <button class="game-btn" onclick="quitToMenu()">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- World Intro Screen -->
+    <div id="world-intro" class="screen hidden">
+        <div class="intro-container">
+            <div class="intro-world-number">WORLD <span id="intro-world-num">1</span></div>
+            <h1 id="intro-world-name">BUDGETING BASICS</h1>
+            <p id="intro-world-desc">Learn to manage your money by creating a budget. Collect income coins and avoid unnecessary expenses!</p>
+            <div class="intro-objectives">
+                <h3>OBJECTIVES</h3>
+                <ul id="intro-objectives-list">
+                    <li>Collect at least $1,000</li>
+                    <li>Defeat 5 expense enemies</li>
+                    <li>Reach the savings goal</li>
+                </ul>
+            </div>
+            <button class="game-btn primary large" onclick="startWorld()">START →</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
